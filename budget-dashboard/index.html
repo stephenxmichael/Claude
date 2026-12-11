@@ -1,170 +1,268 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
-.hb { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
-.hb-eyebrow { font-size: var(--cds-font-size-caption); letter-spacing: .08em; text-transform: uppercase; color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
-.hb-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin: 0; letter-spacing: -.01em; }
-.hb-lede { font-size: var(--cds-font-size-heading); line-height: 1.45; color: var(--color-fg-muted); max-width: 62ch; margin: var(--cds-gap-sm) 0 0; }
+.hb { --hb-accent: var(--color-fg); --hb-accent-2: var(--color-fg-muted); display: grid; gap: calc(var(--cds-gap-xl) * 1.5); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.hb [hidden] { display: none !important; }
+.hb-eyebrow { font-size: var(--cds-font-size-caption); letter-spacing: .1em; text-transform: uppercase; color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); display: flex; align-items: center; gap: 8px; }
+.hb-eyebrow .no { font-variant-numeric: tabular-nums; color: var(--color-fg); }
+.hb-eyebrow .rule { flex: 0 0 28px; height: 1px; background: var(--color-border-line); }
+.hb-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(32px, 5.4vw, 52px); line-height: 1.02; margin: 0; letter-spacing: -.015em; }
+.hb-lede { font-size: var(--cds-font-size-heading); line-height: 1.5; color: var(--color-fg-muted); max-width: 64ch; margin: var(--cds-gap-md) 0 0; }
 .hb-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.hb-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--cds-gap-md); }
+.hb-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--cds-gap-lg); }
+.hb-nav button { border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg-muted); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: var(--cds-font-size-caption); cursor: pointer; transition: color .2s, border-color .2s; }
+.hb-nav button:hover { color: var(--color-fg); border-color: var(--color-fg-muted); }
 .hb-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); position: relative; min-width: 0; }
-.hb-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; display: flex; align-items: center; gap: 6px; }
-.hb-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--color-fg-muted); }
-.hb-big { display: block; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(30px, 3.6vw, 40px); line-height: 1.15; font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; white-space: nowrap; min-height: 1.15em; }
-.hb-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; line-height: 1.5; }
+.hb-hero { padding: 0; overflow: hidden; background: linear-gradient(160deg, color-mix(in srgb, var(--hb-accent) 9%, var(--color-panel)) 0%, var(--color-panel) 62%); box-shadow: 0 1px 0 var(--color-border-line), 0 18px 40px -28px color-mix(in srgb, var(--hb-accent) 45%, transparent); }
+.hb-hero-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--cds-gap-lg); padding: var(--cds-pad-xl) var(--cds-pad-xl) var(--cds-pad-lg); }
+.hb-hero-side .hb-label { margin-bottom: var(--cds-gap-xs); }
+.hb-hero-side.dream { text-align: right; }
+.hb-hero-side.dream .hb-label { justify-content: flex-end; }
+.hb-mega { display: block; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; min-height: 1em; }
+.hb-per { margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.6; }
+.hb-per b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.hb-mult { display: grid; justify-items: center; gap: 6px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.hb-mult-badge { font-family: var(--font-anthropic-serif); font-size: 26px; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 6px 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hb-mult-arrow { width: 56px; height: 10px; }
+.hb-scale { display: grid; gap: 8px; padding: 0 var(--cds-pad-xl) var(--cds-pad-xl); }
+.hb-scale-row { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.hb-scale-track { height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--color-fg) 6%, transparent); overflow: hidden; }
+.hb-scale-track > span { display: block; height: 100%; width: 0; border-radius: 7px; }
+.hb-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; display: flex; align-items: center; gap: 7px; }
+.hb-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; background: var(--color-fg-muted); }
+.hb-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); }
+.hb-big { display: block; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(28px, 3.2vw, 36px); line-height: 1.15; font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; white-space: nowrap; min-height: 1.15em; }
+.hb-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; line-height: 1.55; }
 .hb-sub b, .hb-num { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.hb-meter { height: 6px; border-radius: 3px; background: var(--cds-chart-grid); overflow: hidden; display: flex; margin: var(--cds-gap-sm) 0 var(--cds-gap-xs); }
-.hb-meter > span { display: block; height: 100%; width: 0; }
-.hb-sec { display: grid; gap: var(--cds-gap-md); }
-.hb-sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--cds-gap-sm); }
-.hb-h2 { font-size: var(--cds-font-size-title); font-weight: var(--cds-font-weight-medium); margin: 0; }
-.hb-desc { color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; font-size: var(--cds-font-size-body); max-width: 60ch; }
+.hb-meter { height: 6px; border-radius: 3px; background: var(--cds-chart-grid); overflow: hidden; display: flex; gap: 2px; margin: var(--cds-gap-sm) 0 var(--cds-gap-xs); }
+.hb-meter > span { display: block; height: 100%; width: 0; border-radius: 3px; }
+.hb-sec { display: grid; gap: var(--cds-gap-lg); scroll-margin-top: 16px; }
+.hb-sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--cds-gap-md); }
+.hb-h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(24px, 3vw, 30px); line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+.hb-desc { color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; font-size: var(--cds-font-size-body); line-height: 1.5; max-width: 60ch; }
+.hb-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--cds-gap-md); align-items: start; }
+.hb-split.wide { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+@media (max-width: 760px) { .hb-split.wide { grid-template-columns: 1fr; } .hb-hero-grid { grid-template-columns: 1fr; } .hb-hero-side.dream { text-align: left; } .hb-hero-side.dream .hb-label { justify-content: flex-start; } .hb-mult { justify-items: start; } .hb-mult-arrow { transform: rotate(90deg); } }
+.hb-card-title { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-md); }
 .hb-seg { display: inline-flex; background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 3px; }
-.hb-seg-btn { border: 0; background: transparent; color: var(--color-fg-muted); padding: 6px 16px; border-radius: 999px; font: inherit; font-size: var(--cds-font-size-body); cursor: pointer; }
+.hb-seg-btn { border: 0; background: transparent; color: var(--color-fg-muted); padding: 6px 18px; border-radius: 999px; font: inherit; font-size: var(--cds-font-size-body); cursor: pointer; transition: background .25s, color .25s; }
 .hb-seg-btn[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
-.hb-seg-btn:focus-visible, .hb-chip:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
-.hb-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-lg); align-items: center; }
-.hb-donut { position: relative; display: flex; justify-content: center; min-height: 260px; }
-.hb-donut svg { display: block; overflow: visible; }
-.hb-arc { cursor: pointer; transition: opacity .2s; }
-.hb-donut svg.hl .hb-arc:not(.on) { opacity: .25; }
-.hb-donut-total { font-family: var(--font-anthropic-serif); font-size: 28px; fill: var(--color-fg); text-anchor: middle; font-variant-numeric: tabular-nums; }
-.hb-donut-sub { font-size: 12px; fill: var(--cds-text-secondary); text-anchor: middle; }
+.hb-seg-btn:focus-visible, .hb-chip:focus-visible, .hb-nav button:focus-visible, .hb-range:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.hb-wf { position: relative; display: grid; gap: 4px; }
+.hb-wf-row { display: grid; grid-template-columns: minmax(96px, 9.5em) 1fr 5.6em; align-items: center; gap: var(--cds-gap-sm); min-height: 40px; }
+.hb-wf-label { font-size: var(--cds-font-size-body); line-height: 1.2; min-width: 0; }
+.hb-wf-label small { display: block; color: var(--color-fg-muted); font-size: 11px; font-variant-numeric: tabular-nums; margin-top: 2px; white-space: nowrap; }
+.hb-wf-row.total .hb-wf-label { font-weight: var(--cds-font-weight-medium); }
+.hb-wf-track { position: relative; height: 22px; }
+.hb-wf-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--cds-chart-grid); }
+.hb-wf-bar { position: absolute; top: 0; bottom: 0; width: 0; border-radius: 4px; min-width: 2px; }
+.hb-wf-val { text-align: right; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+.hb-wf-row.down .hb-wf-val { color: var(--color-fg-muted); }
+.hb-wf-note { margin: var(--cds-gap-md) 0 0; }
+.hb-ups { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--cds-gap-md); counter-reset: up; }
+.hb-ups li { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 4px var(--cds-gap-sm); align-items: baseline; counter-increment: up; }
+.hb-ups li::before { content: counter(up, decimal-leading-zero); color: var(--color-fg-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.hb-ups .nm { font-size: var(--cds-font-size-body); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb-ups .nm small { color: var(--color-fg-muted); font-size: 11px; margin-left: 6px; }
+.hb-ups .amt { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
+.hb-ups .bar { grid-column: 2 / 4; height: 4px; border-radius: 2px; background: var(--cds-chart-grid); overflow: hidden; }
+.hb-ups .bar > span { display: block; height: 100%; width: 0; border-radius: 2px; }
+.hb-tree { position: relative; min-height: 380px; }
+.hb-tile { position: absolute; border-radius: 6px; background: color-mix(in srgb, var(--c) 20%, var(--color-panel)); box-shadow: inset 3px 0 0 var(--c); padding: 7px 9px 7px 11px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; font-size: var(--cds-font-size-caption); cursor: default; }
+.hb-tile .t-name { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.hb-tile .t-amt { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hb-tile.sm .t-amt { display: none; }
+.hb-tile.xs .t-name { display: none; }
+.hb-tile.gone { opacity: 0 !important; pointer-events: none; }
+.hb-tree.hl .hb-tile:not(.on) { opacity: .28; }
 .hb-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.hb-legend li { display: grid; grid-template-columns: 10px 1fr auto 3.2em; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 8px; font-size: var(--cds-font-size-body); transition: background .2s; }
+.hb-legend li { display: grid; grid-template-columns: 10px 1fr auto 3em; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; font-size: var(--cds-font-size-body); transition: background .2s; cursor: default; }
 .hb-legend li.on { background: var(--color-bg); }
 .hb-sw { width: 10px; height: 10px; border-radius: 3px; }
 .hb-legend .amt { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
 .hb-legend .pct { font-variant-numeric: tabular-nums; color: var(--color-fg-muted); text-align: right; font-size: var(--cds-font-size-caption); }
-.hb-key { display: flex; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.hb-key span { display: inline-flex; align-items: center; gap: 6px; }
-.hb-key i { width: 18px; height: 8px; border-radius: 4px; display: inline-block; }
-.hb-key i.dream { opacity: .35; }
-.hb-cmp { display: grid; gap: var(--cds-gap-md); }
-.hb-cmp-row { display: grid; gap: 6px; }
-.hb-cmp-head { display: flex; justify-content: space-between; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-body); }
-.hb-cmp-vals { font-variant-numeric: tabular-nums; color: var(--color-fg-muted); white-space: nowrap; }
-.hb-cmp-vals .n { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
-.hb-bars { display: grid; gap: 3px; }
-.hb-bar { height: 8px; border-radius: 4px; width: 0; min-width: 2px; }
-.hb-bar.dream { opacity: .35; }
+.hb-legend-total { display: flex; justify-content: space-between; align-items: baseline; padding: var(--cds-gap-sm) 10px 0; margin-top: var(--cds-gap-xs); border-top: 1px solid var(--color-border-line); font-size: var(--cds-font-size-body); }
+.hb-legend-total b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 22px; font-variant-numeric: tabular-nums; }
+.hb-ladder { position: relative; display: grid; gap: var(--cds-gap-lg); padding-top: 26px; padding-bottom: 26px; }
+.hb-rung-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--cds-gap-sm); margin-bottom: 8px; }
+.hb-rung-name { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.hb-rung-name small { display: block; font-weight: 400; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: 2px; }
+.hb-rung-amt { text-align: right; font-family: var(--font-anthropic-serif); font-size: 24px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hb-rung-amt small { display: block; font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.hb-rung-track { height: 12px; border-radius: 6px; background: var(--cds-chart-grid); overflow: hidden; }
+.hb-rung-track > span { display: block; height: 100%; width: 0; border-radius: 6px; }
+.hb-mark { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--color-fg); pointer-events: none; }
+.hb-mark span { position: absolute; left: -1px; transform: translateX(-50%); font-size: 11px; white-space: nowrap; background: var(--color-fg); color: var(--color-bg); padding: 2px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.hb-mark.top span { top: 0; }
+.hb-mark.bottom span { bottom: 0; }
+.hb-tax { display: grid; gap: var(--cds-gap-sm); margin-top: var(--cds-gap-md); padding-top: var(--cds-gap-md); border-top: 1px solid var(--color-border-line); }
+.hb-tax-row { display: flex; align-items: center; gap: var(--cds-gap-md); }
+.hb-tax-row label { font-size: var(--cds-font-size-body); white-space: nowrap; }
+.hb-tax-val { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); min-width: 3em; text-align: right; }
+.hb-range { flex: 1; min-width: 80px; accent-color: var(--color-fg); }
 .hb-scen { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-md); }
 .hb-dl { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--cds-gap-md); margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-body); }
 .hb-dl dt { color: var(--color-fg-muted); }
 .hb-dl dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-.hb-dl .tot { border-top: 1px solid var(--color-border-line); padding-top: 6px; color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .hb-good { color: var(--color-ok) !important; }
 .hb-bad { color: var(--color-bad) !important; }
-.hb-flow { height: 12px; border-radius: 6px; background: var(--cds-chart-grid); overflow: hidden; display: flex; margin-top: var(--cds-gap-md); }
+.hb-flow { height: 12px; border-radius: 6px; background: var(--cds-chart-grid); overflow: hidden; display: flex; gap: 2px; margin-top: var(--cds-gap-md); }
 .hb-flow > span { height: 100%; width: 0; }
 .hb-flow-key { display: flex; flex-wrap: wrap; gap: 4px var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
 .hb-flow-key span { display: inline-flex; align-items: center; gap: 5px; }
 .hb-flow-key i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
-.hb-empty { border-style: dashed; text-align: center; padding: var(--cds-pad-xl) var(--cds-pad-lg); }
-.hb-empty p { margin: 0 auto; max-width: 46ch; }
-.hb-empty .hb-desc { margin-top: var(--cds-gap-xs); }
+.hb-empty { border-style: dashed; background: transparent; }
+.hb-empty p { margin: 0; }
 .hb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .hb-chip { border: 1px solid var(--color-border-line); background: transparent; color: var(--color-fg); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: var(--cds-font-size-caption); cursor: pointer; transition: background .2s, color .2s; }
 .hb-chip[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
-.hb-tablewrap { overflow-x: auto; }
+.hb-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--cds-gap-sm); }
+.hb-tablewrap { overflow-x: auto; padding-top: var(--cds-pad-sm); }
 .hb-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
-.hb-table th { text-align: left; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); }
+.hb-table th { text-align: left; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
 .hb-table td { padding: 9px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: middle; }
+.hb-table td small { display: block; color: var(--color-fg-muted); font-size: 11px; }
 .hb-table .num { text-align: right; white-space: nowrap; }
-.hb-table tr.hb-grp th { padding-top: 18px; color: var(--color-fg); text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--color-border-line); }
+.hb-table .chg.up { color: var(--color-fg); }
+.hb-table .chg.flat { color: var(--color-fg-muted); }
+.hb-table tr.hb-grp th { padding-top: 18px; color: var(--color-fg); text-transform: uppercase; letter-spacing: .06em; }
 .hb-table tr.hb-grp th small { text-transform: none; letter-spacing: 0; color: var(--color-fg-muted); font-weight: 400; margin-left: 6px; }
 .hb-table tbody tr:not(.hb-grp):hover td { background: var(--color-bg); }
 .hb-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: var(--cds-font-size-caption); white-space: nowrap; }
 .hb-pill.exact { background: color-mix(in srgb, var(--color-ok) 16%, transparent); color: var(--color-ok); }
 .hb-pill.projected { background: color-mix(in srgb, var(--color-warn) 18%, transparent); color: var(--color-warn); }
-.hb-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 8px; padding: 6px 10px; font-size: 12px; white-space: nowrap; z-index: 3; }
+.hb-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 8px; padding: 7px 10px; font-size: 12px; white-space: nowrap; z-index: 5; }
 .hb-tip b { display: block; font-weight: var(--cds-font-weight-medium); }
-.hb-tip span { color: var(--cds-text-secondary); }
+.hb-tip span { display: block; color: var(--cds-text-secondary); font-variant-numeric: tabular-nums; }
 .hb-foot summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
 .hb-foot ul { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); line-height: 1.6; padding-left: 1.2em; }
 @media (prefers-reduced-motion: no-preference) {
-  .hb-rise { animation: hbRise .7s var(--cds-ease-out) both; }
-  .hb-kpis > .hb-rise:nth-child(2) { animation-delay: .07s; }
-  .hb-kpis > .hb-rise:nth-child(3) { animation-delay: .14s; }
-  .hb-kpis > .hb-rise:nth-child(4) { animation-delay: .21s; }
-  .hb-bar, .hb-meter > span, .hb-flow > span { transition: width 1s var(--cds-ease-out); }
+  .hb-rise { animation: hbRise .8s var(--cds-ease-out) both; }
+  .hb-d1 { animation-delay: .08s; } .hb-d2 { animation-delay: .16s; } .hb-d3 { animation-delay: .24s; } .hb-d4 { animation-delay: .32s; }
+  .hb-meter > span, .hb-flow > span, .hb-scale-track > span, .hb-ups .bar > span, .hb-rung-track > span { transition: width 1.1s var(--cds-ease-out); }
+  .hb-wf-bar { transition: width .9s var(--cds-ease-out), left .9s var(--cds-ease-out); }
+  .hb-tile { transition: left .75s var(--cds-ease-out), top .75s var(--cds-ease-out), width .75s var(--cds-ease-out), height .75s var(--cds-ease-out), opacity .4s; }
+  .hb-mark { transition: left .9s var(--cds-ease-out); }
   .hb-table tbody tr { animation: hbFade .45s var(--cds-ease-out) both; }
-  @keyframes hbRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes hbRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes hbFade { from { opacity: 0; } to { opacity: 1; } }
 }
+@media print { .hb-nav, .hb-seg, .hb-chips { display: none; } }
 </style>
 
 <div class="hb">
-  <header class="hb-head hb-rise" id="top">
+  <header class="hb-rise" id="top">
     <p class="hb-eyebrow">Houston move · monthly budget</p>
     <h1 class="hb-title">Your Houston budget</h1>
-    <p class="hb-lede">Life in Houston will cost about <b data-draw="lede-now" data-source="totals" data-field="now" data-row="0">—</b> a month. The dream version runs <b data-draw="lede-dream" data-source="totals" data-field="dream" data-row="0">—</b>, which is <b data-draw="lede-gap" data-source="totals" data-field="gap" data-row="0">—</b> more each month.</p>
+    <p class="hb-lede">Life in Houston will cost about <b data-draw="lede-now" data-source="totals" data-field="now" data-row="0">—</b> a month. The dream version runs <b data-draw="lede-dream" data-source="totals" data-field="dream" data-row="0">—</b>, <b data-draw="lede-ratio" data-source="totals" data-field="ratio" data-row="0">—</b> today's spending, and the biggest jump is in <b data-draw="lede-driver">—</b>, up <b data-draw="lede-driver-amt" data-source="bridge">—</b> a month.</p>
+    <nav class="hb-nav" aria-label="Sections">
+      <button type="button" data-target="gap">The gap</button>
+      <button type="button" data-target="breakdown">Every dollar</button>
+      <button type="button" data-target="income">What to earn</button>
+      <button type="button" data-target="bills">Every bill</button>
+      <button type="button" data-target="moving">Moving costs</button>
+    </nav>
   </header>
 
+  <section class="hb-card hb-hero hb-rise hb-d1" id="hero" data-embeddable aria-label="Now versus dream">
+    <div class="hb-hero-grid">
+      <div class="hb-hero-side">
+        <p class="hb-label"><i class="hb-dot hb-c0"></i>Spending now</p>
+        <span class="hb-mega dash-skeleton" data-draw="hero-now" data-source="totals" data-field="now" data-row="0">—</span>
+        <p class="hb-per">a month · <b data-draw="hero-now-year" data-source="totals" data-field="yearNow" data-row="0">—</b> a year · <b data-draw="hero-now-day" data-source="totals" data-field="dayNow" data-row="0">—</b> a day</p>
+      </div>
+      <div class="hb-mult" aria-hidden="true">
+        <span class="hb-mult-badge" data-draw="hero-ratio" data-source="totals" data-field="ratio" data-row="0">—</span>
+        <svg class="hb-mult-arrow" viewBox="0 0 56 10"><path d="M0 5 H50 M45 1 L51 5 L45 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="hb-hero-side dream">
+        <p class="hb-label"><i class="hb-dot hb-c1"></i>Dream spending</p>
+        <span class="hb-mega dash-skeleton" data-draw="hero-dream" data-source="totals" data-field="dream" data-row="0">—</span>
+        <p class="hb-per">a month · <b data-draw="hero-dream-year" data-source="totals" data-field="yearDream" data-row="0">—</b> a year · <b data-draw="hero-dream-day" data-source="totals" data-field="dayDream" data-row="0">—</b> a day</p>
+      </div>
+    </div>
+    <div class="hb-scale" data-draw="hero-scale" data-source="totals" role="img" aria-label="Bars comparing monthly spending now and in the dream budget"></div>
+  </section>
+
   <section class="hb-kpis" id="kpis" aria-label="Headline numbers">
-    <div class="hb-card hb-rise" id="kpi-now" data-embeddable>
-      <p class="hb-label"><i class="hb-dot hb-c0"></i>Spending now</p>
-      <span class="hb-big dash-skeleton" data-draw="kpi-now" data-source="totals" data-field="now" data-row="0">—</span>
+    <div class="hb-card hb-rise hb-d2" id="kpi-locked" data-embeddable>
+      <p class="hb-label">Locked in</p>
+      <span class="hb-big dash-skeleton" data-draw="kpi-share" data-source="totals" data-field="exactShare" data-row="0">—</span>
       <div class="hb-meter" data-draw="kpi-meter" data-source="totals" aria-hidden="true"></div>
-      <p class="hb-sub"><b data-draw="kpi-exact" data-source="totals" data-field="exactNow" data-row="0">—</b> exact · <b data-draw="kpi-proj" data-source="totals" data-field="projectedNow" data-row="0">—</b> projected</p>
+      <p class="hb-sub"><b data-draw="kpi-exact" data-source="totals" data-field="exactNow" data-row="0">—</b> exact bills · <b data-draw="kpi-proj" data-source="totals" data-field="projectedNow" data-row="0">—</b> still estimates</p>
     </div>
-    <div class="hb-card hb-rise" id="kpi-dream" data-embeddable>
-      <p class="hb-label"><i class="hb-dot hb-c0 hb-faded"></i>Dream spending</p>
-      <span class="hb-big dash-skeleton" data-draw="kpi-dream" data-source="totals" data-field="dream" data-row="0">—</span>
-      <p class="hb-sub"><b data-draw="kpi-gap" data-source="totals" data-field="gap" data-row="0">—</b> a month more than now</p>
-    </div>
-    <div class="hb-card hb-rise" id="kpi-save" data-embeddable>
-      <p class="hb-label"><i class="hb-dot hb-c1"></i>Saving &amp; investing</p>
+    <div class="hb-card hb-rise hb-d3" id="kpi-save" data-embeddable>
+      <p class="hb-label">Saving &amp; investing</p>
       <span class="hb-big dash-skeleton" data-draw="kpi-save" data-source="totals" data-field="saveNow" data-row="0">—</span>
-      <p class="hb-sub">Average in a brand-deal month, kept out of spending. Dream: <b data-draw="kpi-save-dream" data-source="totals" data-field="saveDream" data-row="0">—</b></p>
+      <p class="hb-sub">a month in brand-deal months, kept out of spending. Dream: <b data-draw="kpi-save-dream" data-source="totals" data-field="saveDream" data-row="0">—</b></p>
     </div>
-    <div class="hb-card hb-rise" id="kpi-need" data-embeddable>
-      <p class="hb-label"><i class="hb-dot hb-ok"></i>Take-home for the dream</p>
+    <div class="hb-card hb-rise hb-d4" id="kpi-need" data-embeddable>
+      <p class="hb-label">Take-home for the dream</p>
       <span class="hb-big dash-skeleton" data-draw="kpi-need" data-source="totals" data-field="dreamNeeded" data-row="0">—</span>
-      <p class="hb-sub">Dream spending plus dream saving · <b data-draw="kpi-need-year" data-source="cashflow" data-field="dreamNeededYear" data-row="0">—</b> a year</p>
+      <p class="hb-sub">a month, covering dream spending plus <b data-draw="kpi-need-save" data-source="totals" data-field="saveDream" data-row="0">—</b> saved and invested</p>
     </div>
   </section>
 
-  <section class="hb-sec" id="breakdown" data-embeddable>
+  <section class="hb-sec" id="gap">
+    <div>
+      <p class="hb-eyebrow"><span class="no">01</span><span class="rule"></span>The gap</p>
+      <h2 class="hb-h2">What it takes to get from now to the dream</h2>
+      <p class="hb-desc">Start at today's spending, add what each category grows by, and you land on the dream total.</p>
+    </div>
+    <div class="hb-split wide">
+      <div class="hb-card" id="bridge-card" data-embeddable>
+        <div class="hb-wf dash-skeleton" data-draw="bridge" data-source="bridge" style="min-height: 300px"></div>
+      </div>
+      <div class="hb-card" id="upgrades-card" data-embeddable>
+        <p class="hb-card-title">Biggest upgrades</p>
+        <ol class="hb-ups" data-draw="upgrades" data-source="billChanges"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="hb-sec" id="breakdown">
     <div class="hb-sec-head">
       <div>
+        <p class="hb-eyebrow"><span class="no">02</span><span class="rule"></span>Every dollar</p>
         <h2 class="hb-h2">Where the money goes</h2>
-        <p class="hb-desc">Each category's share of your monthly spending. Switch to see the dream version.</p>
+        <p class="hb-desc">Every bill as a tile sized by what it costs, grouped by category. Switch to watch the dream budget take shape.</p>
       </div>
       <div class="hb-seg" role="group" aria-label="Budget to show">
         <button type="button" class="hb-seg-btn" data-mode="now" aria-pressed="true">Now</button>
         <button type="button" class="hb-seg-btn" data-mode="dream" aria-pressed="false">Dream</button>
       </div>
     </div>
-    <div class="hb-card hb-split">
-      <div class="hb-donut dash-skeleton" id="donut" data-draw="donut" data-source="categories"></div>
-      <ul class="hb-legend" id="legend" data-draw="legend" data-source="categories"></ul>
-    </div>
-  </section>
-
-  <section class="hb-sec" id="compare" data-embeddable>
-    <div class="hb-sec-head">
-      <div>
-        <h2 class="hb-h2">Now vs. dream, by category</h2>
-        <p class="hb-desc">How far each part of your life would stretch in the dream budget.</p>
+    <div class="hb-split wide">
+      <div class="hb-card" id="treemap-card" data-embeddable>
+        <div class="hb-tree dash-skeleton" id="treemap" data-draw="treemap" data-source="budget"></div>
       </div>
-      <div class="hb-key" aria-hidden="true"><span><i class="now"></i>Now</span><span><i class="dream"></i>Dream</span></div>
-    </div>
-    <div class="hb-card">
-      <div class="hb-cmp dash-skeleton" id="compare-chart" data-draw="compare" data-source="categories" style="min-height: 200px"></div>
+      <div class="hb-card" id="legend-card">
+        <ul class="hb-legend" id="legend" data-draw="legend" data-source="categories"></ul>
+        <div class="hb-legend-total"><span>Total</span><b data-draw="legend-total" data-source="totals" data-row="0">—</b></div>
+      </div>
     </div>
   </section>
 
   <section class="hb-sec" id="income">
-    <div class="hb-sec-head">
-      <div>
-        <h2 class="hb-h2">Income</h2>
-        <p class="hb-desc">Take-home pay against what you spend, in a regular month and in a month with brand deals.</p>
+    <div>
+      <p class="hb-eyebrow"><span class="no">03</span><span class="rule"></span>What to earn</p>
+      <h2 class="hb-h2">The income each life needs</h2>
+      <p class="hb-desc">Three levels of take-home pay, from covering the bills to living the dream, with a rough guess at the pay before taxes.</p>
+    </div>
+    <div class="hb-card" id="ladder-card" data-embeddable>
+      <div class="hb-ladder dash-skeleton" data-draw="ladder" data-source="ladder incomeTotals" style="min-height: 260px"></div>
+      <div class="hb-tax">
+        <div class="hb-tax-row">
+          <label for="hb-tax">Taxes taken out</label>
+          <input type="range" class="hb-range" id="hb-tax" min="0" max="45" step="1" value="30">
+          <span class="hb-tax-val" data-draw="tax-readout">—</span>
+        </div>
+        <p class="hb-sub">An assumption you can change. Texas has no state income tax, but brand-deal income usually pays federal and self-employment tax, often around 25 to 35% in all. The pay-before-taxes figures move with it.</p>
       </div>
     </div>
     <div class="hb-card hb-empty hb-inc-empty" id="income-empty" hidden>
-      <p class="hb-num">No income added yet</p>
-      <p class="hb-desc">Add your take-home pay on the Income tab of your budget sheet, with one column for a regular month and one for a month with brand deals. This section fills in on its own.</p>
+      <p class="hb-num">Your own income isn't on the sheet yet</p>
+      <p class="hb-desc">Add your take-home pay on the Income tab of your budget sheet, in one column for a regular month and one for a month with brand deals. It will show up on the ladder above, with what's left over each kind of month.</p>
     </div>
     <div class="hb-scen hb-inc-full" hidden>
       <div class="hb-card" id="scen-regular" data-embeddable>
@@ -175,7 +273,7 @@
           <dt>Take-home</dt><dd data-draw="inc-regular" data-source="incomeTotals" data-field="regular" data-row="0">—</dd>
           <dt>Spending</dt><dd data-draw="spend-regular" data-source="totals" data-field="now" data-row="0">—</dd>
         </dl>
-        <div class="hb-flow" data-draw="flow-regular" data-source="totals incomeTotals cashflow" aria-hidden="true"></div>
+        <div class="hb-flow" data-draw="flow-regular" data-source="totals incomeTotals" aria-hidden="true"></div>
         <div class="hb-flow-key" aria-hidden="true"><span><i class="hb-bg0"></i>Spending</span><span><i class="hb-bgok"></i>Left over</span><span><i class="hb-bgbad"></i>Short</span></div>
       </div>
       <div class="hb-card" id="scen-brand" data-embeddable>
@@ -187,7 +285,7 @@
           <dt>Spending</dt><dd data-draw="spend-brand" data-source="totals" data-field="now" data-row="0">—</dd>
           <dt>Saving &amp; investing</dt><dd data-draw="save-brand" data-source="totals" data-field="saveNow" data-row="0">—</dd>
         </dl>
-        <div class="hb-flow" data-draw="flow-brand" data-source="totals incomeTotals cashflow" aria-hidden="true"></div>
+        <div class="hb-flow" data-draw="flow-brand" data-source="totals incomeTotals" aria-hidden="true"></div>
         <div class="hb-flow-key" aria-hidden="true"><span><i class="hb-bg0"></i>Spending</span><span><i class="hb-bg1"></i>Saving &amp; investing</span><span><i class="hb-bgok"></i>Left over</span><span><i class="hb-bgbad"></i>Short</span></div>
       </div>
       <div class="hb-card" id="dream-check" data-embeddable>
@@ -195,7 +293,7 @@
         <span class="hb-big" data-draw="cover-regular" data-source="cashflow" data-field="regularCover" data-row="0">—</span>
         <p class="hb-sub">of the dream a regular month pays for</p>
         <div class="hb-meter" data-draw="cover-meter-regular" data-source="cashflow" aria-hidden="true"></div>
-        <p class="hb-sub">A brand-deal month covers <b data-draw="cover-brand" data-source="cashflow" data-field="brandCover" data-row="0">—</b>. You'd need <b data-draw="short-regular" data-source="cashflow" data-field="dreamShortRegular" data-row="0">—</b> more take-home a month on top of a regular month.</p>
+        <p class="hb-sub">A brand-deal month covers <b data-draw="cover-brand" data-source="cashflow" data-field="brandCover" data-row="0">—</b>. A regular month is <b data-draw="short-regular" data-source="cashflow" data-field="dreamShortRegular" data-row="0">—</b> a month short of it.</p>
         <div class="hb-meter" data-draw="cover-meter-brand" data-source="cashflow" aria-hidden="true"></div>
       </div>
     </div>
@@ -203,13 +301,22 @@
 
   <section class="hb-sec" id="bills">
     <div>
-      <h2 class="hb-h2">Every bill</h2>
-      <p class="hb-desc">Everything from your budget sheet. Change a number there and it shows up here.</p>
+      <p class="hb-eyebrow"><span class="no">04</span><span class="rule"></span>Every bill</p>
+      <h2 class="hb-h2">The full list</h2>
+      <p class="hb-desc">Straight from your budget sheet. Change a number there and it shows up here.</p>
     </div>
-    <div class="hb-chips" id="bill-filter" data-draw="chips" data-source="budget" role="group" aria-label="Filter by category"></div>
-    <div class="hb-card hb-tablewrap" style="padding-top: var(--cds-pad-sm)">
+    <div class="hb-toolbar">
+      <div class="hb-chips" id="bill-filter" data-draw="chips" data-source="budget" role="group" aria-label="Filter by category"></div>
+      <select class="dash-select" id="bill-sort" aria-label="Sort bills">
+        <option value="category">By category</option>
+        <option value="now">Most expensive now</option>
+        <option value="dream">Most expensive in the dream</option>
+        <option value="change">Biggest jump</option>
+      </select>
+    </div>
+    <div class="hb-card hb-tablewrap">
       <table class="hb-table" id="bill-table" data-source="budget" data-row-key="Bill / expense">
-        <thead><tr><th data-field="Bill / expense">Bill</th><th data-field="Monthly cost" class="num">Now</th><th data-field="Dream budget" class="num">Dream</th><th data-field="Exact or projected">Status</th></tr></thead>
+        <thead><tr><th data-field="Bill / expense">Bill</th><th data-field="Monthly cost" class="num">Now</th><th data-field="Dream budget" class="num">Dream</th><th data-source="billChanges" data-field="change" class="num">Change</th><th data-field="Exact or projected">Status</th></tr></thead>
         <tbody data-draw="bills"></tbody>
       </table>
     </div>
@@ -217,7 +324,7 @@
 
   <section class="hb-sec" id="moving">
     <div class="hb-card" id="moving-card" data-embeddable>
-      <p class="hb-label">One-time moving costs</p>
+      <p class="hb-eyebrow"><span class="no">05</span><span class="rule"></span>Moving costs</p>
       <span class="hb-big" data-draw="moving-total" data-source="movingTotal" data-field="total" data-row="0">—</span>
       <p class="hb-sub hb-mov-empty" hidden>Nothing entered yet. Add movers, deposit and furniture on the Moving costs tab of your sheet.</p>
       <p class="hb-sub hb-mov-full" hidden>Paid once for the move, not part of your monthly spending.</p>
@@ -229,6 +336,7 @@
     <ul>
       <li>Spending adds up every bill except Savings &amp; investing, which is shown on its own.</li>
       <li>Take-home for the dream is dream spending plus dream saving and investing, per month, after taxes.</li>
+      <li>Pay before taxes is take-home divided by one minus the tax share you set, rounded to the nearest $100. It is a rough guide, not tax advice.</li>
       <li>Income is take-home pay from the Income tab. A brand-deal month is left over after spending, saving and investing.</li>
       <li>Projected numbers are estimates you can replace with real bills on the sheet.</li>
     </ul>
@@ -243,7 +351,7 @@ dash.loader('moving', { description: 'Reads the Moving costs tab of the budget s
 dash.calc('totals', {
   inputs: ['budget'],
   title: 'Monthly totals',
-  description: 'Spending now and in the dream budget, leaving out Savings & investing, rounded to whole dollars.',
+  description: 'Spending now and in the dream budget, leaving out Savings & investing, rounded to whole dollars, with yearly and daily views.',
   fn: (budget) => {
     const n = (v) => v == null || v === '' ? 0 : typeof v === 'number' ? v : (typeof v === 'object' && 'number' in v) ? (+v.number || 0) : (parseFloat(String(v).replace(/[^0-9.-]/g, '')) || 0);
     let now = 0, dream = 0, saveNow = 0, saveDream = 0, exactNow = 0, projectedNow = 0;
@@ -254,15 +362,21 @@ dash.calc('totals', {
       now += c; dream += d;
       if (r['Exact or projected'] === 'Projected') projectedNow += c; else if (r['Exact or projected'] === 'Exact') exactNow += c;
     }
-    const R = Math.round;
-    return [{ now: R(now), dream: R(dream), gap: R(dream) - R(now), saveNow: R(saveNow), saveDream: R(saveDream), exactNow: R(exactNow), projectedNow: R(projectedNow), dreamNeeded: R(dream) + R(saveDream) }];
+    const R = Math.round, N = R(now), D = R(dream);
+    return [{
+      now: N, dream: D, gap: D - N, ratio: N ? Math.round(D / N * 10) / 10 : 0,
+      yearNow: N * 12, yearDream: D * 12, dayNow: R(N * 12 / 365), dayDream: R(D * 12 / 365),
+      saveNow: R(saveNow), saveDream: R(saveDream), exactNow: R(exactNow), projectedNow: R(projectedNow),
+      exactShare: (exactNow + projectedNow) ? R(exactNow / (exactNow + projectedNow) * 100) : 0,
+      dreamNeeded: D + R(saveDream)
+    }];
   }
 });
 
 dash.calc('categories', {
   inputs: ['budget'],
   title: 'Spending by category',
-  description: 'Each category’s monthly total now and in the dream budget, and its share of all spending. Savings & investing is left out.',
+  description: 'Each category’s monthly total now and in the dream budget, its share of all spending, and how much it grows. Savings & investing is left out.',
   fn: (budget) => {
     const n = (v) => v == null || v === '' ? 0 : typeof v === 'number' ? v : (typeof v === 'object' && 'number' in v) ? (+v.number || 0) : (parseFloat(String(v).replace(/[^0-9.-]/g, '')) || 0);
     const m = new Map();
@@ -275,7 +389,56 @@ dash.calc('categories', {
     }
     const rows = [...m.values()].map((g) => ({ category: g.category, now: Math.round(g.now), dream: Math.round(g.dream) }));
     const tn = rows.reduce((s, r) => s + r.now, 0), td = rows.reduce((s, r) => s + r.dream, 0);
-    return rows.map((r) => ({ ...r, shareNow: tn ? Math.round(r.now / tn * 100) : 0, shareDream: td ? Math.round(r.dream / td * 100) : 0 }));
+    return rows.map((r) => ({ ...r, change: r.dream - r.now, shareNow: tn ? Math.round(r.now / tn * 100) : 0, shareDream: td ? Math.round(r.dream / td * 100) : 0 }));
+  }
+});
+
+dash.calc('bridge', {
+  inputs: ['categories', 'totals'],
+  title: 'Now to dream, step by step',
+  description: 'Starts at spending now, adds each category’s change from biggest to smallest, and ends at dream spending. Categories that don’t change are left out.',
+  fn: (categories, totals) => {
+    const t = (totals && totals[0]) || { now: 0, dream: 0 };
+    const steps = categories.filter((c) => c.change !== 0).sort((a, b) => b.change - a.change);
+    let run = t.now;
+    const rows = [{ step: 'Now', kind: 'total', start: 0, end: t.now, change: t.now, now: t.now, dream: t.dream }];
+    for (const c of steps) {
+      const s = run; run += c.change;
+      rows.push({ step: c.category, kind: c.change > 0 ? 'up' : 'down', start: Math.min(s, run), end: Math.max(s, run), change: c.change, now: c.now, dream: c.dream });
+    }
+    rows.push({ step: 'Dream', kind: 'total', start: 0, end: t.dream, change: t.dream, now: t.now, dream: t.dream });
+    return rows;
+  }
+});
+
+dash.calc('billChanges', {
+  inputs: ['budget'],
+  title: 'Change per bill',
+  description: 'For each bill, the dream amount minus the amount now.',
+  fn: (budget) => {
+    const n = (v) => v == null || v === '' ? 0 : typeof v === 'number' ? v : (typeof v === 'object' && 'number' in v) ? (+v.number || 0) : (parseFloat(String(v).replace(/[^0-9.-]/g, '')) || 0);
+    return budget.filter((r) => r['Bill / expense']).map((r) => ({
+      'Bill / expense': r['Bill / expense'],
+      category: String(r['Category'] || '').trim(),
+      change: Math.round((n(r['Dream budget']) - n(r['Monthly cost'])) * 100) / 100
+    }));
+  }
+});
+
+dash.calc('ladder', {
+  inputs: ['totals'],
+  title: 'Income needed',
+  description: 'Monthly take-home for three levels of living, and a rough yearly pay before taxes at the tax share set on the page.',
+  fn: (totals) => {
+    const t = (totals && totals[0]) || {};
+    const raw = Number(dash.params().tax);
+    const rate = (isFinite(raw) ? Math.min(60, Math.max(0, raw)) : 30) / 100;
+    const step = (name, monthly) => ({ step: name, monthly, yearly: monthly * 12, pretaxYear: Math.round(monthly * 12 / (1 - rate) / 100) * 100 });
+    return [
+      step('Cover spending', t.now || 0),
+      step('Spend, save and invest', (t.now || 0) + (t.saveNow || 0)),
+      step('Dream life', t.dreamNeeded || 0)
+    ];
   }
 });
 
@@ -305,7 +468,6 @@ dash.calc('cashflow', {
     return [{
       regularLeft: reg - (t.now || 0),
       brandLeft: brand - (t.now || 0) - (t.saveNow || 0),
-      dreamNeededYear: need * 12,
       regularCover: need ? Math.round(reg / need * 100) : 0,
       brandCover: need ? Math.round(brand / need * 100) : 0,
       dreamShortRegular: Math.max(0, need - reg)
@@ -332,14 +494,21 @@ window.HB = (function () {
   const money = d3.format('$,.0f');
   const signed = d3.format('+$,.0f');
   const pct = (v) => Math.round(v) + '%';
-  const num = (v) => v == null || v === '' ? null : typeof v === 'number' ? v : (typeof v === 'object' && 'number' in v) ? +v.number : (isNaN(parseFloat(String(v).replace(/[^0-9.-]/g, ''))) ? null : parseFloat(String(v).replace(/[^0-9.-]/g, '')));
+  const times = (v) => d3.format('.1f')(v) + '×';
+  const num = (v) => {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    if (typeof v === 'object' && 'number' in v) return +v.number;
+    const x = parseFloat(String(v).replace(/[^0-9.-]/g, ''));
+    return isNaN(x) ? null : x;
+  };
   const enc = (v) => String(v).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
   function countUp(el, v, fmt) {
     if (el.__hbAnim) cancelAnimationFrame(el.__hbAnim);
     const from = el.__hbVal == null ? 0 : el.__hbVal;
     el.__hbVal = v;
     if (RM || from === v || !isFinite(v)) { el.textContent = fmt(v); return; }
-    const t0 = performance.now(), dur = from === 0 ? 1200 : 700, ease = d3.easeCubicOut;
+    const t0 = performance.now(), dur = from === 0 ? 1400 : 750, ease = d3.easeCubicOut;
     const step = (t) => {
       const k = Math.min(1, (t - t0) / dur);
       el.textContent = fmt(k < 1 ? from + (v - from) * ease(k) : v);
@@ -347,13 +516,13 @@ window.HB = (function () {
     };
     el.__hbAnim = requestAnimationFrame(step);
   }
+  // Category colors follow the category, in the order categories first appear on the sheet.
   function color(cat) {
     const c = dash.data('categories');
     const cats = (c.status === 'ok' && Array.isArray(c.data) ? c.data : []).map((d) => d.category);
     const i = Math.max(0, cats.indexOf(cat));
     return dash.colors[i % dash.colors.length];
   }
-  // A number drawn from one row of a calc, counting up the first time it shows.
   function bind(name, src, field, fmt, tone) {
     dash.draw(name, (el) => {
       const d = dash.data(src);
@@ -365,33 +534,57 @@ window.HB = (function () {
       countUp(el, v, fmt);
     });
   }
-  // Grows a set of bar segments from zero the first time, then eases between values.
-  function grow(el, spans, widths) {
+  function grow(el, spans, widths, delays) {
     const first = !el.__hbGrown;
     el.__hbGrown = true;
-    spans.forEach((s, i) => { if (first && !RM) s.style.width = '0%'; });
-    const apply = () => spans.forEach((s, i) => { s.style.width = widths[i] + '%'; });
+    if (first && !RM) spans.forEach((s, i) => { s.style.width = '0%'; if (delays) s.style.transitionDelay = delays[i] + 'ms'; });
+    const apply = () => spans.forEach((s, i) => { s.style.width = Math.max(0, widths[i]) + '%'; });
     if (first && !RM) requestAnimationFrame(() => requestAnimationFrame(apply)); else apply();
   }
-  return { RM, money, signed, pct, num, enc, countUp, color, bind, grow, mode: 'now', filter: 'All' };
+  function tip(host) {
+    let t = host.querySelector(':scope > .hb-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'hb-tip'; t.hidden = true; host.append(t); }
+    return {
+      show(ev, title, lines) {
+        const r = host.getBoundingClientRect();
+        const x = ev.clientX - r.left, y = ev.clientY - r.top;
+        const b = document.createElement('b'); b.textContent = title;
+        t.replaceChildren(b, ...lines.map((l) => { const s = document.createElement('span'); s.textContent = l; return s; }));
+        t.hidden = false;
+        const w = t.offsetWidth;
+        t.style.left = Math.max(4, Math.min(x + 14, host.clientWidth - w - 4)) + 'px';
+        t.style.top = (y + 16) + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  }
+  return { RM, money, signed, pct, times, num, enc, countUp, color, bind, grow, tip, mode: 'now', filter: 'All', sort: 'category' };
 })();
 </script>
 
 <script>
 (function () {
   const H = window.HB;
+  const root = document.querySelector('.hb');
+  if (root) { root.style.setProperty('--hb-accent', dash.colors[0]); root.style.setProperty('--hb-accent-2', dash.colors[1]); }
+
   H.bind('lede-now', 'totals', 'now', H.money);
   H.bind('lede-dream', 'totals', 'dream', H.money);
-  H.bind('lede-gap', 'totals', 'gap', H.money);
-  H.bind('kpi-now', 'totals', 'now', H.money);
+  H.bind('lede-ratio', 'totals', 'ratio', H.times);
+  H.bind('hero-now', 'totals', 'now', H.money);
+  H.bind('hero-dream', 'totals', 'dream', H.money);
+  H.bind('hero-ratio', 'totals', 'ratio', H.times);
+  H.bind('hero-now-year', 'totals', 'yearNow', H.money);
+  H.bind('hero-dream-year', 'totals', 'yearDream', H.money);
+  H.bind('hero-now-day', 'totals', 'dayNow', H.money);
+  H.bind('hero-dream-day', 'totals', 'dayDream', H.money);
+  H.bind('kpi-share', 'totals', 'exactShare', H.pct);
   H.bind('kpi-exact', 'totals', 'exactNow', H.money);
   H.bind('kpi-proj', 'totals', 'projectedNow', H.money);
-  H.bind('kpi-dream', 'totals', 'dream', H.money);
-  H.bind('kpi-gap', 'totals', 'gap', H.signed);
   H.bind('kpi-save', 'totals', 'saveNow', H.money);
   H.bind('kpi-save-dream', 'totals', 'saveDream', H.money);
   H.bind('kpi-need', 'totals', 'dreamNeeded', H.money);
-  H.bind('kpi-need-year', 'cashflow', 'dreamNeededYear', H.money);
+  H.bind('kpi-need-save', 'totals', 'saveDream', H.money);
   H.bind('left-regular', 'cashflow', 'regularLeft', H.signed, true);
   H.bind('left-brand', 'cashflow', 'brandLeft', H.signed, true);
   H.bind('inc-regular', 'incomeTotals', 'regular', H.money);
@@ -404,34 +597,95 @@ window.HB = (function () {
   H.bind('short-regular', 'cashflow', 'dreamShortRegular', H.money);
   H.bind('moving-total', 'movingTotal', 'total', H.money);
 
-  // Static swatches take the series colors.
-  document.querySelectorAll('.hb-c0, .hb-key i, .hb-bg0').forEach((e) => { e.style.background = dash.colors[0]; });
-  document.querySelectorAll('.hb-faded').forEach((e) => { e.style.opacity = '0.35'; });
+  document.querySelectorAll('.hb-c0, .hb-bg0').forEach((e) => { e.style.background = dash.colors[0]; });
   document.querySelectorAll('.hb-c1, .hb-bg1').forEach((e) => { e.style.background = dash.colors[1]; });
-  document.querySelectorAll('.hb-ok, .hb-bgok').forEach((e) => { e.style.background = 'var(--color-ok)'; });
+  document.querySelectorAll('.hb-bgok').forEach((e) => { e.style.background = 'var(--color-ok)'; });
   document.querySelectorAll('.hb-bgbad').forEach((e) => { e.style.background = 'var(--color-bad)'; });
 
-  // Now / Dream switch for the breakdown.
+  // Section links.
+  document.querySelectorAll('.hb-nav button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const id = b.getAttribute('data-target');
+      const t = id && document.getElementById(id);
+      if (t) t.scrollIntoView({ behavior: H.RM ? 'auto' : 'smooth', block: 'start' });
+      if (id) dash.setLink(id);
+    });
+  });
+
+  // Now / Dream switch.
   document.querySelectorAll('.hb-seg-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       H.mode = btn.getAttribute('data-mode') === 'dream' ? 'dream' : 'now';
       document.querySelectorAll('.hb-seg-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      dash.draw('donut'); dash.draw('legend');
+      dash.draw('treemap'); dash.draw('legend'); dash.draw('legend-total');
     });
+  });
+
+  // Tax slider.
+  document.querySelectorAll('#hb-tax').forEach((input) => {
+    const p = Number(dash.params().tax);
+    if (isFinite(p)) input.value = String(p);
+    let timer = null;
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => dash.setParams({ tax: Number(input.value) }), 120);
+    });
+  });
+  dash.draw('tax-readout', (el) => {
+    const p = Number(dash.params().tax);
+    el.textContent = (isFinite(p) ? p : 30) + '%';
+  });
+
+  // Bill sort.
+  document.querySelectorAll('#bill-sort').forEach((sel) => {
+    sel.value = H.sort;
+    sel.addEventListener('change', () => { H.sort = sel.value; dash.draw('bills'); });
   });
 
   // Show the income and moving parts that match the data.
   dash.onData(() => {
     const inc = dash.data('incomeTotals');
     const has = inc.status === 'ok' && Array.isArray(inc.data) && inc.data[0] && inc.data[0].filled > 0;
-    const known = inc.status !== 'loading';
+    const known = inc.status === 'ok';
     document.querySelectorAll('.hb-inc-full').forEach((e) => { e.hidden = !has; });
     document.querySelectorAll('.hb-inc-empty').forEach((e) => { e.hidden = has || !known; });
     const mv = dash.data('movingTotal');
     const mvHas = mv.status === 'ok' && Array.isArray(mv.data) && mv.data[0] && mv.data[0].filled > 0;
-    const mvKnown = mv.status === 'ok';
     document.querySelectorAll('.hb-mov-full').forEach((e) => { e.hidden = !mvHas; });
-    document.querySelectorAll('.hb-mov-empty').forEach((e) => { e.hidden = mvHas || !mvKnown; });
+    document.querySelectorAll('.hb-mov-empty').forEach((e) => { e.hidden = mvHas || mv.status !== 'ok'; });
+  });
+
+  // Lede: the category that grows most.
+  dash.draw('lede-driver', (el) => {
+    const b = dash.data('bridge');
+    const up = b.status === 'ok' && Array.isArray(b.data) ? b.data.find((r) => r.kind === 'up') : null;
+    el.textContent = up ? up.step : '—';
+  });
+  dash.draw('lede-driver-amt', (el) => {
+    const b = dash.data('bridge');
+    const up = b.status === 'ok' && Array.isArray(b.data) ? b.data.find((r) => r.kind === 'up') : null;
+    if (!up) { el.textContent = '—'; el.removeAttribute('data-field'); return; }
+    el.setAttribute('data-field', 'change');
+    el.setAttribute('data-where', 'step=' + H.enc(up.step));
+    H.countUp(el, up.change, H.money);
+  });
+
+  // Hero scale bars.
+  dash.draw('hero-scale', (el) => {
+    const t = dash.data('totals');
+    if (t.status !== 'ok' || !t.data.length) { el.replaceChildren(); return; }
+    const r = t.data[0], max = Math.max(r.now, r.dream) || 1;
+    if (!el.querySelector('.hb-scale-row')) {
+      el.replaceChildren(...['Now', 'Dream'].map((label, i) => {
+        const row = document.createElement('div'); row.className = 'hb-scale-row';
+        const l = document.createElement('span'); l.textContent = label;
+        const tr = document.createElement('div'); tr.className = 'hb-scale-track';
+        const bar = document.createElement('span'); bar.style.background = dash.colors[i];
+        tr.append(bar); row.append(l, tr); return row;
+      }));
+    }
+    const bars = [...el.querySelectorAll('.hb-scale-track > span')];
+    H.grow(el, bars, [r.now / max * 100, r.dream / max * 100], [250, 450]);
   });
 
   // Exact vs projected meter.
@@ -445,7 +699,6 @@ window.HB = (function () {
     H.grow(el, [a, b], [r.exactNow / tot * 100, r.projectedNow / tot * 100]);
   });
 
-  // Coverage meters.
   function coverMeter(name, field) {
     dash.draw(name, (el) => {
       const c = dash.data('cashflow');
@@ -459,19 +712,17 @@ window.HB = (function () {
   coverMeter('cover-meter-regular', 'regularCover');
   coverMeter('cover-meter-brand', 'brandCover');
 
-  // Where each month's take-home goes.
   function flow(name, incomeField, withSaving) {
     dash.draw(name, (el) => {
       const t = dash.data('totals'), i = dash.data('incomeTotals');
       if (t.status !== 'ok' || i.status !== 'ok' || !t.data.length || !i.data.length) { el.replaceChildren(); return; }
       const inc = i.data[0][incomeField], spend = t.data[0].now, save = withSaving ? t.data[0].saveNow : 0;
       const left = inc - spend - save, base = Math.max(inc, spend + save) || 1;
-      // When short, spending and saving fill the take-home and the shortfall sits past it.
       const paidSpend = Math.min(spend, Math.max(0, inc)), paidSave = Math.min(save, Math.max(0, inc - spend));
       const parts = left >= 0
         ? [[spend, dash.colors[0]], [save, dash.colors[1]], [left, 'var(--color-ok)'], [0, 'var(--color-bad)']]
         : [[paidSpend, dash.colors[0]], [paidSave, dash.colors[1]], [0, 'var(--color-ok)'], [-left, 'var(--color-bad)']];
-      if (el.children.length !== 4) { el.replaceChildren(...parts.map(() => document.createElement('span'))); }
+      if (el.children.length !== 4) el.replaceChildren(...parts.map(() => document.createElement('span')));
       const spans = [...el.children];
       spans.forEach((s, k) => { s.style.background = parts[k][1]; });
       H.grow(el, spans, parts.map((p) => p[0] / base * 100));
@@ -480,79 +731,127 @@ window.HB = (function () {
   flow('flow-regular', 'regular', false);
   flow('flow-brand', 'brand', true);
 
-  // Donut of spending by category.
-  dash.draw('donut', (el) => {
-    const c = dash.data('categories');
-    if (c.status === 'loading') return;
+  // 01 — the bridge from now to dream.
+  dash.draw('bridge', (el) => {
+    const b = dash.data('bridge');
+    if (b.status === 'loading') return;
     el.classList.remove('dash-skeleton');
-    if (c.status !== 'ok' || !c.data.length) { el.replaceChildren(); el.textContent = '—'; el.__hbPrev = null; return; }
-    const mode = H.mode, total = d3.sum(c.data, (d) => d[mode]);
-    const data = c.data.filter((d) => d[mode] > 0);
-    const size = Math.max(180, Math.min(el.clientWidth || 260, 280)), r = size / 2;
-    let svg = d3.select(el).select('svg');
-    if (svg.empty()) {
-      el.textContent = '';
-      svg = d3.select(el).append('svg').attr('role', 'img');
-      const g = svg.append('g');
-      g.append('g').attr('class', 'arcs');
-      g.append('text').attr('class', 'hb-donut-total').attr('dy', '0.15em');
-      g.append('text').attr('class', 'hb-donut-sub').attr('dy', '1.9em');
-      d3.select(el).append('div').attr('class', 'hb-tip').attr('hidden', '');
-    }
-    const tip = d3.select(el).select('.hb-tip');
-    svg.attr('width', size).attr('height', size).attr('viewBox', [-r, -r, size, size])
-      .attr('aria-label', 'Spending by category, ' + (mode === 'now' ? 'now' : 'dream budget') + ': ' + data.map((d) => d.category + ' ' + H.money(d[mode])).join(', '));
-    const pie = d3.pie().sort(null).value((d) => d[mode]).padAngle(0.014);
-    const arc = d3.arc().innerRadius(r * 0.64).outerRadius(r - 2).cornerRadius(5);
-    const prev = el.__hbPrev || new Map();
-    const arcs = pie(data);
-    const dur = H.RM ? 0 : 850;
-    const sel = svg.select('.arcs').selectAll('path').data(arcs, (d) => d.data.category);
-    sel.exit().transition().duration(dur).attrTween('d', function (d) {
-      const i = d3.interpolate(this.__cur || d, { startAngle: d.endAngle, endAngle: d.endAngle });
-      return (t) => arc(i(t));
-    }).remove();
-    const all = sel.enter().append('path').attr('class', 'hb-arc')
-      .each(function (d) { this.__cur = prev.get(d.data.category) || { startAngle: 0, endAngle: 0 }; })
-      .merge(sel);
-    all.style('fill', (d) => H.color(d.data.category))
-      .on('pointerenter', function (ev, d) {
-        svg.classed('hl', true); d3.select(this).classed('on', true);
-        d3.selectAll('#legend li').classed('on', function () { return this.getAttribute('data-cat') === d.data.category; });
-      })
-      .on('pointermove', function (ev, d) {
-        const [x, y] = d3.pointer(ev, el);
-        tip.attr('hidden', null).style('left', Math.min(x + 12, el.clientWidth - 150) + 'px').style('top', (y + 12) + 'px');
-        tip.selectAll('*').remove();
-        tip.append('b').text(d.data.category);
-        tip.append('span').text(H.money(d.data[mode]) + ' a month · ' + (mode === 'now' ? d.data.shareNow : d.data.shareDream) + '%');
-      })
-      .on('pointerleave', function () {
-        svg.classed('hl', false); all.classed('on', false); tip.attr('hidden', '');
-        d3.selectAll('#legend li').classed('on', false);
-      })
-      .transition().duration(dur).ease(d3.easeCubicInOut)
-      .attrTween('d', function (d) {
-        const i = d3.interpolate(this.__cur, { startAngle: d.startAngle, endAngle: d.endAngle });
-        this.__cur = i(1);
-        return (t) => arc(i(t));
-      });
-    if (dur === 0) all.attr('d', (d) => arc(d));
-    const next = new Map(); arcs.forEach((a) => next.set(a.data.category, { startAngle: a.startAngle, endAngle: a.endAngle }));
-    el.__hbPrev = next;
-    svg.select('.hb-donut-total').text(H.money(total));
-    svg.select('.hb-donut-sub').text(mode === 'now' ? 'a month, now' : 'a month, dream');
+    if (b.status !== 'ok' || !b.data.length) { el.replaceChildren(); el.textContent = b.status === 'error' ? 'The gap chart didn’t load.' : '—'; return; }
+    const rows = b.data, max = d3.max(rows, (r) => r.end) || 1;
+    const first = !el.__hbGrown && !H.RM;
+    el.__hbGrown = true;
+    if (!el.querySelector('.hb-wf-row')) el.textContent = '';
+    const T = H.tip(el);
+    const sel = d3.select(el).selectAll('.hb-wf-row').data(rows, (d) => d.step);
+    sel.exit().remove();
+    const enter = sel.enter().append('div');
+    const lab = enter.append('div').attr('class', 'hb-wf-label');
+    lab.append('span').attr('class', 'nm');
+    lab.append('small');
+    enter.append('div').attr('class', 'hb-wf-track').append('div').attr('class', 'hb-wf-bar').style('width', '0%');
+    enter.append('span').attr('class', 'hb-wf-val').attr('data-source', 'bridge').attr('data-field', 'change');
+    const all = enter.merge(sel).order().attr('class', (d) => 'hb-wf-row ' + d.kind);
+    all.select('.nm').text((d) => d.kind === 'total' ? (d.step === 'Now' ? 'Spending now' : 'Dream spending') : d.step);
+    all.select('small').text((d) => d.kind === 'total' ? '' : H.money(d.now) + ' → ' + H.money(d.dream));
+    all.select('.hb-wf-val').attr('data-where', (d) => 'step=' + H.enc(d.step))
+      .text((d) => d.kind === 'total' ? H.money(d.change) : (d.change > 0 ? H.signed(d.change) : '−' + H.money(-d.change)));
+    const bar = all.select('.hb-wf-bar')
+      .style('background', (d) => d.kind === 'total' ? (d.step === 'Now' ? dash.colors[0] : dash.colors[1]) : d.kind === 'up' ? H.color(d.step) : 'var(--cds-chart-muted)')
+      .style('left', (d) => (d.start / max * 100) + '%');
+    if (first) { bar.style('transition-delay', (d, i) => (150 + i * 90) + 'ms'); setTimeout(() => bar.style('transition-delay', null), 2600); }
+    all.on('pointermove', (ev, d) => {
+      const lines = d.kind === 'total' ? [H.money(d.change) + ' a month'] : [H.money(d.now) + ' now → ' + H.money(d.dream) + ' dream', (d.change > 0 ? 'Up ' : 'Down ') + H.money(Math.abs(d.change)) + ' a month'];
+      T.show(ev, d.kind === 'total' ? (d.step === 'Now' ? 'Spending now' : 'Dream spending') : d.step, lines);
+    }).on('pointerleave', () => T.hide());
+    const setW = () => bar.style('width', (d) => (Math.max(0, d.end - d.start) / max * 100) + '%');
+    if (first) requestAnimationFrame(() => requestAnimationFrame(setW)); else setW();
   });
 
-  // Legend beside the donut.
+  // Biggest bill-level upgrades.
+  dash.draw('upgrades', (ol) => {
+    const c = dash.data('billChanges');
+    if (c.status !== 'ok') { ol.replaceChildren(); return; }
+    const top = c.data.filter((r) => r.category !== 'Savings & investing' && r.change > 0).sort((a, b) => b.change - a.change).slice(0, 6);
+    const max = (top[0] && top[0].change) || 1;
+    const first = !ol.__hbGrown && !H.RM;
+    ol.__hbGrown = true;
+    const fills = [];
+    ol.replaceChildren(...top.map((r, i) => {
+      const li = document.createElement('li');
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r['Bill / expense'];
+      const cat = document.createElement('small'); cat.textContent = r.category; nm.append(cat);
+      const amt = document.createElement('span'); amt.className = 'amt'; amt.textContent = H.signed(r.change);
+      amt.setAttribute('data-source', 'billChanges'); amt.setAttribute('data-field', 'change'); amt.setAttribute('data-where', 'Bill / expense=' + H.enc(r['Bill / expense']));
+      const bar = document.createElement('span'); bar.className = 'bar';
+      const fill = document.createElement('span'); fill.style.background = H.color(r.category);
+      fill.style.width = first ? '0%' : (r.change / max * 100) + '%';
+      if (first) fill.style.transitionDelay = (300 + i * 90) + 'ms';
+      bar.append(fill); fills.push([fill, r.change / max * 100]);
+      li.append(nm, amt, bar);
+      return li;
+    }));
+    if (first) requestAnimationFrame(() => requestAnimationFrame(() => fills.forEach(([f, w]) => { f.style.width = w + '%'; })));
+  });
+
+  // 02 — treemap of every bill.
+  dash.draw('treemap', (el) => {
+    const b = dash.data('budget');
+    if (b.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    if (b.status !== 'ok') { el.replaceChildren(); el.textContent = b.status === 'error' ? 'Your bills didn’t load.' : '—'; return; }
+    const mode = H.mode, field = mode === 'now' ? 'Monthly cost' : 'Dream budget';
+    const rows = b.data.filter((r) => r['Bill / expense'] && String(r['Category'] || '').trim() !== 'Savings & investing');
+    const groups = d3.group(rows, (r) => String(r['Category'] || 'Other').trim());
+    const tree = { children: [...groups].map(([cat, items]) => ({ name: cat, children: items.map((r) => ({ name: r['Bill / expense'], cat, value: Math.max(0, H.num(r[field]) || 0), now: H.num(r['Monthly cost']) || 0, dream: H.num(r['Dream budget']) || 0 })) })) };
+    const hier = d3.hierarchy(tree).sum((d) => d.children ? 0 : d.value).sort((a, c) => c.value - a.value);
+    const W = el.clientWidth || 600, Ht = W < 520 ? 480 : 420;
+    el.style.height = Ht + 'px';
+    d3.treemap().size([W, Ht]).paddingInner(3).round(true).tile(d3.treemapSquarify.ratio(1.3))(hier);
+    const total = hier.value || 1;
+    const leaves = hier.leaves();
+    const first = !el.__hbDrawn && !H.RM;
+    el.__hbDrawn = true;
+    if (!el.querySelector('.hb-tile') && !el.querySelector('.hb-tip')) el.textContent = '';
+    const T = H.tip(el);
+    const sel = d3.select(el).selectAll('.hb-tile').data(leaves, (d) => d.data.name);
+    sel.exit().remove();
+    const enter = sel.enter().append('div').attr('class', 'hb-tile');
+    enter.append('span').attr('class', 't-name');
+    enter.append('span').attr('class', 't-amt').attr('data-source', 'budget');
+    if (first) enter.style('opacity', 0);
+    const all = enter.merge(sel)
+      .attr('data-cat', (d) => d.data.cat)
+      .style('--c', (d) => H.color(d.data.cat))
+      .style('left', (d) => d.x0 + 'px').style('top', (d) => d.y0 + 'px')
+      .style('width', (d) => Math.max(0, d.x1 - d.x0) + 'px').style('height', (d) => Math.max(0, d.y1 - d.y0) + 'px')
+      .classed('gone', (d) => d.value <= 0)
+      .classed('sm', (d) => (d.x1 - d.x0) < 78 || (d.y1 - d.y0) < 46)
+      .classed('xs', (d) => (d.x1 - d.x0) < 46 || (d.y1 - d.y0) < 26);
+    all.select('.t-name').text((d) => d.data.name);
+    all.select('.t-amt').attr('data-field', field).attr('data-where', (d) => 'Bill / expense=' + H.enc(d.data.name)).text((d) => H.money(d.value));
+    all.on('pointermove', (ev, d) => T.show(ev, d.data.name, [d.data.cat, H.money(d.value) + ' a month · ' + Math.round(d.value / total * 100) + '% of spending', mode === 'now' ? 'Dream: ' + H.money(d.data.dream) : 'Now: ' + H.money(d.data.now)]))
+      .on('pointerleave', () => T.hide());
+    if (first) {
+      const order = leaves.slice().sort((a, c) => (a.x0 + a.y0) - (c.x0 + c.y0));
+      const rank = new Map(order.map((d, i) => [d.data.name, i]));
+      all.style('transition-delay', (d) => Math.min(rank.get(d.data.name) * 22, 700) + 'ms');
+      requestAnimationFrame(() => requestAnimationFrame(() => { all.style('opacity', null); setTimeout(() => all.style('transition-delay', null), 1600); }));
+    }
+  });
+
   dash.draw('legend', (ul) => {
     const c = dash.data('categories');
     if (c.status !== 'ok' || !c.data.length) { ul.replaceChildren(); return; }
     const mode = H.mode, shareField = mode === 'now' ? 'shareNow' : 'shareDream';
     const rows = c.data.slice().sort((a, b) => b[mode] - a[mode]);
+    const highlight = (cat) => {
+      document.querySelectorAll('#treemap').forEach((t) => {
+        t.classList.toggle('hl', !!cat);
+        t.querySelectorAll('.hb-tile').forEach((tile) => tile.classList.toggle('on', tile.getAttribute('data-cat') === cat));
+      });
+    };
     ul.replaceChildren(...rows.map((d) => {
       const li = document.createElement('li');
-      li.setAttribute('data-cat', d.category);
       const sw = document.createElement('span'); sw.className = 'hb-sw'; sw.style.background = H.color(d.category);
       const nm = document.createElement('span'); nm.textContent = d.category;
       const am = document.createElement('span'); am.className = 'amt'; am.textContent = H.money(d[mode]);
@@ -560,57 +859,83 @@ window.HB = (function () {
       const pc = document.createElement('span'); pc.className = 'pct'; pc.textContent = d[shareField] + '%';
       pc.setAttribute('data-source', 'categories'); pc.setAttribute('data-field', shareField); pc.setAttribute('data-where', 'category=' + H.enc(d.category));
       li.append(sw, nm, am, pc);
-      li.addEventListener('pointerenter', () => {
-        const svg = d3.select('#donut svg');
-        svg.classed('hl', true);
-        svg.selectAll('.hb-arc').classed('on', (a) => a.data.category === d.category);
-        li.classList.add('on');
-      });
-      li.addEventListener('pointerleave', () => {
-        const svg = d3.select('#donut svg');
-        svg.classed('hl', false); svg.selectAll('.hb-arc').classed('on', false);
-        li.classList.remove('on');
-      });
+      li.addEventListener('pointerenter', () => { li.classList.add('on'); highlight(d.category); });
+      li.addEventListener('pointerleave', () => { li.classList.remove('on'); highlight(null); });
       return li;
     }));
   });
-
-  // Now vs dream bars.
-  dash.draw('compare', (el) => {
-    const c = dash.data('categories');
-    if (c.status === 'loading') return;
-    el.classList.remove('dash-skeleton');
-    if (c.status !== 'ok' || !c.data.length) { el.replaceChildren(); el.textContent = '—'; return; }
-    const rows = c.data.slice().sort((a, b) => b.dream - a.dream);
-    const max = d3.max(rows, (d) => Math.max(d.now, d.dream)) || 1;
-    const first = !el.__hbGrown && !H.RM;
-    el.__hbGrown = true;
-    if (!el.querySelector('.hb-cmp-row')) el.textContent = '';
-    const sel = d3.select(el).selectAll('.hb-cmp-row').data(rows, (d) => d.category);
-    sel.exit().remove();
-    const enter = sel.enter().append('div').attr('class', 'hb-cmp-row');
-    const head = enter.append('div').attr('class', 'hb-cmp-head');
-    head.append('span').attr('class', 'hb-cmp-name');
-    const vals = head.append('span').attr('class', 'hb-cmp-vals');
-    vals.append('span').attr('class', 'n v-now').attr('data-source', 'categories').attr('data-field', 'now');
-    vals.append('span').text(' → ');
-    vals.append('span').attr('class', 'n v-dream').attr('data-source', 'categories').attr('data-field', 'dream');
-    const bars = enter.append('div').attr('class', 'hb-bars');
-    bars.append('div').attr('class', 'hb-bar now').style('width', '0%');
-    bars.append('div').attr('class', 'hb-bar dream').style('width', '0%');
-    const all = enter.merge(sel).order();
-    all.select('.hb-cmp-name').text((d) => d.category);
-    all.select('.v-now').attr('data-where', (d) => 'category=' + H.enc(d.category)).text((d) => H.money(d.now));
-    all.select('.v-dream').attr('data-where', (d) => 'category=' + H.enc(d.category)).text((d) => H.money(d.dream));
-    all.selectAll('.hb-bar').style('background', dash.colors[0]);
-    const setW = () => {
-      all.select('.hb-bar.now').style('width', (d) => (d.now / max * 100) + '%');
-      all.select('.hb-bar.dream').style('width', (d) => (d.dream / max * 100) + '%');
-    };
-    if (first) requestAnimationFrame(() => requestAnimationFrame(setW)); else setW();
+  dash.draw('legend-total', (el) => {
+    const t = dash.data('totals');
+    if (t.status !== 'ok' || !t.data.length) { el.textContent = '—'; return; }
+    el.setAttribute('data-field', H.mode);
+    H.countUp(el, t.data[0][H.mode], H.money);
   });
 
-  // Category chips for the bill table.
+  // 03 — the income ladder.
+  dash.draw('ladder', (el) => {
+    const l = dash.data('ladder'), inc = dash.data('incomeTotals');
+    if (l.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    if (l.status !== 'ok' || !l.data.length) { el.replaceChildren(); el.textContent = '—'; return; }
+    const i = inc.status === 'ok' && inc.data[0] && inc.data[0].filled > 0 ? inc.data[0] : null;
+    const max = Math.max(d3.max(l.data, (d) => d.monthly) || 1, i ? Math.max(i.regular, i.brand) : 0) * 1.04;
+    const notes = { 'Cover spending': 'Every bill, nothing saved', 'Spend, save and invest': 'Bills plus your brand-deal saving', 'Dream life': 'Dream bills plus dream saving' };
+    const first = !el.__hbGrown && !H.RM;
+    el.__hbGrown = true;
+    if (!el.querySelector('.hb-rung')) {
+      el.textContent = '';
+      l.data.forEach((d, k) => {
+        const rung = document.createElement('div'); rung.className = 'hb-rung';
+        const head = document.createElement('div'); head.className = 'hb-rung-head';
+        const nm = document.createElement('span'); nm.className = 'hb-rung-name';
+        const amt = document.createElement('span'); amt.className = 'hb-rung-amt';
+        const big = document.createElement('span'); big.className = 'm';
+        const small = document.createElement('small');
+        const pre = document.createElement('span'); pre.className = 'p';
+        small.append('≈ ', pre, ' a year before taxes');
+        amt.append(big, small);
+        head.append(nm, amt);
+        const track = document.createElement('div'); track.className = 'hb-rung-track';
+        const fill = document.createElement('span');
+        fill.style.background = k === 2 ? dash.colors[1] : dash.colors[0];
+        if (k === 1) fill.style.opacity = '0.6';
+        track.append(fill);
+        rung.append(head, track);
+        el.append(rung);
+      });
+    }
+    const rungs = [...el.querySelectorAll('.hb-rung')];
+    const fills = [];
+    l.data.forEach((d, k) => {
+      const r = rungs[k]; if (!r) return;
+      const nm = r.querySelector('.hb-rung-name');
+      nm.textContent = d.step;
+      const s = document.createElement('small'); s.textContent = notes[d.step] || ''; nm.append(s);
+      const big = r.querySelector('.m');
+      big.setAttribute('data-source', 'ladder'); big.setAttribute('data-field', 'monthly'); big.setAttribute('data-where', 'step=' + H.enc(d.step));
+      H.countUp(big, d.monthly, (v) => H.money(v) + '/mo');
+      const pre = r.querySelector('.p');
+      pre.setAttribute('data-source', 'ladder'); pre.setAttribute('data-field', 'pretaxYear'); pre.setAttribute('data-where', 'step=' + H.enc(d.step));
+      H.countUp(pre, d.pretaxYear, H.money);
+      fills.push(r.querySelector('.hb-rung-track > span'));
+    });
+    H.grow(el, fills, l.data.map((d) => d.monthly / max * 100), [200, 380, 560]);
+    el.querySelectorAll('.hb-mark').forEach((m) => m.remove());
+    if (i) {
+      [['regular', 'Regular month', 'top'], ['brand', 'Brand-deal month', 'bottom']].forEach(([f, label, pos]) => {
+        if (!i[f]) return;
+        const m = document.createElement('div'); m.className = 'hb-mark ' + pos;
+        m.style.left = (i[f] / max * 100) + '%';
+        const tag = document.createElement('span');
+        const v = document.createElement('b'); v.textContent = H.money(i[f]);
+        v.setAttribute('data-source', 'incomeTotals'); v.setAttribute('data-field', f); v.setAttribute('data-row', '0');
+        tag.append(label + ' ', v);
+        m.append(tag); el.append(m);
+      });
+    }
+  });
+
+  // 04 — bills.
   dash.draw('chips', (el) => {
     const b = dash.data('budget');
     if (b.status !== 'ok') { el.replaceChildren(); return; }
@@ -625,46 +950,57 @@ window.HB = (function () {
     }));
   });
 
-  // The bill table, grouped by category.
   dash.draw('bills', (tb) => {
-    const b = dash.data('budget');
+    const b = dash.data('budget'), ch = dash.data('billChanges');
     if (b.status === 'loading') return;
     if (b.status !== 'ok') {
       const tr = document.createElement('tr'), td = document.createElement('td');
-      td.colSpan = 4; td.textContent = b.status === 'error' ? 'Your bills didn’t load.' : '—';
+      td.colSpan = 5; td.textContent = b.status === 'error' ? 'Your bills didn’t load.' : '—';
       tr.append(td); tb.replaceChildren(tr); return;
     }
-    const rows = b.data.filter((r) => r['Bill / expense'] && (H.filter === 'All' || String(r['Category']).trim() === H.filter));
+    const changes = new Map((ch.status === 'ok' ? ch.data : []).map((r) => [r['Bill / expense'], r.change]));
+    let rows = b.data.filter((r) => r['Bill / expense'] && (H.filter === 'All' || String(r['Category']).trim() === H.filter));
     const max = d3.max(rows, (r) => Math.max(H.num(r['Monthly cost']) || 0, H.num(r['Dream budget']) || 0)) || 1;
-    const groups = d3.group(rows, (r) => String(r['Category'] || 'Other').trim());
     const out = [];
     let k = 0;
-    for (const [cat, items] of groups) {
-      const gr = document.createElement('tr'); gr.className = 'hb-grp';
-      const th = document.createElement('th'); th.colSpan = 4; th.textContent = cat;
-      if (cat === 'Savings & investing') { const s = document.createElement('small'); s.textContent = 'not counted in spending'; th.append(s); }
-      gr.append(th); out.push(gr);
-      for (const r of items) {
-        const tr = document.createElement('tr');
-        tr.setAttribute('data-key', H.enc(r['Bill / expense']));
-        if (!H.RM) tr.style.animationDelay = Math.min(k++ * 18, 500) + 'ms';
-        const name = document.createElement('td'); name.textContent = r['Bill / expense'];
-        const cell = (v, faded) => {
-          const td = document.createElement('td'); td.className = 'num';
-          const x = H.num(v);
-          td.textContent = x == null ? '—' : H.money(x);
-          if (x) {
-            const w = Math.max(2, x / max * 100);
-            td.style.background = 'linear-gradient(to left, color-mix(in srgb, ' + dash.colors[0] + ' ' + (faded ? 8 : 16) + '%, transparent) ' + w + '%, transparent ' + w + '%)';
-          }
-          return td;
-        };
-        const st = document.createElement('td');
-        const s = String(r['Exact or projected'] || '');
-        if (s) { const p = document.createElement('span'); p.className = 'hb-pill ' + (s === 'Projected' ? 'projected' : 'exact'); p.textContent = s; st.append(p); }
-        tr.append(name, cell(r['Monthly cost'], false), cell(r['Dream budget'], true), st);
-        out.push(tr);
+    const row = (r, showCat) => {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-key', H.enc(r['Bill / expense']));
+      if (!H.RM) tr.style.animationDelay = Math.min(k++ * 16, 480) + 'ms';
+      const name = document.createElement('td'); name.textContent = r['Bill / expense'];
+      if (showCat) { const s = document.createElement('small'); s.textContent = String(r['Category'] || ''); name.append(s); }
+      const cell = (v, strength) => {
+        const td = document.createElement('td'); td.className = 'num';
+        const x = H.num(v);
+        td.textContent = x == null ? '—' : H.money(x);
+        if (x) {
+          const w = Math.max(2, x / max * 100);
+          td.style.background = 'linear-gradient(to left, color-mix(in srgb, ' + H.color(String(r['Category'] || '').trim()) + ' ' + strength + '%, transparent) ' + w + '%, transparent ' + w + '%)';
+        }
+        return td;
+      };
+      const c = changes.get(r['Bill / expense']);
+      const chg = document.createElement('td');
+      chg.className = 'num chg ' + (c > 0 ? 'up' : 'flat');
+      chg.textContent = c == null ? '—' : c > 0 ? H.signed(c) : c < 0 ? '−' + H.money(-c) : '$0';
+      const st = document.createElement('td');
+      const s = String(r['Exact or projected'] || '');
+      if (s) { const p = document.createElement('span'); p.className = 'hb-pill ' + (s === 'Projected' ? 'projected' : 'exact'); p.textContent = s; st.append(p); }
+      tr.append(name, cell(r['Monthly cost'], 18), cell(r['Dream budget'], 9), chg, st);
+      return tr;
+    };
+    if (H.sort === 'category') {
+      for (const [cat, items] of d3.group(rows, (r) => String(r['Category'] || 'Other').trim())) {
+        const gr = document.createElement('tr'); gr.className = 'hb-grp';
+        const th = document.createElement('th'); th.colSpan = 5; th.textContent = cat;
+        if (cat === 'Savings & investing') { const s = document.createElement('small'); s.textContent = 'not counted in spending'; th.append(s); }
+        gr.append(th); out.push(gr);
+        items.forEach((r) => out.push(row(r, false)));
       }
+    } else {
+      const key = H.sort === 'now' ? (r) => H.num(r['Monthly cost']) || 0 : H.sort === 'dream' ? (r) => H.num(r['Dream budget']) || 0 : (r) => changes.get(r['Bill / expense']) || 0;
+      rows = rows.slice().sort((a, c) => key(c) - key(a));
+      rows.forEach((r) => out.push(row(r, true)));
     }
     tb.replaceChildren(...out);
   });
